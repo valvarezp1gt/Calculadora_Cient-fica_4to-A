@@ -1,0 +1,90 @@
+'Tamaño de Ventana 
+GraphicsWindow.Width = 225
+GraphicsWindow.Height = 310
+
+'Color de fondo
+GraphicsWindow.BackgroundColor ="blue"
+
+'Boton Maximizar
+GraphicsWindow.CanResize = "no"
+
+'Borde del teclado
+GraphicsWindow.PenColor = "white"
+GraphicsWindow.DrawRectangle(35,90,160,205)
+
+'Borde Exterior
+GraphicsWindow.DrawRectangle(15,15,200,295)
+
+'Visor de Números
+caja = Controls.AddTextBox(35,50)
+
+'Números del Teclado 
+
+'numeros del teclado
+uno = Controls.AddButton("1",60, 100)
+dos = Controls.AddButton("2",90,100)
+tres = Controls.AddButton("3",120,100)
+cuatro = Controls.AddButton("4",60,140)
+cinco = Controls.AddButton("5",90,140)
+seis = Controls.AddButton("6",120,140)
+siete = Controls.AddButton("7",60,180)
+ocho = Controls.AddButton("8",90,180)
+nueve = Controls.AddButton("9",120,180)
+cero = Controls.AddButton("0",60,220)
+punto = Controls.AddButton(".",90,220)
+
+'operadores matemáticos
+sumar = Controls.AddButton("+",150,100)
+restar = Controls.AddButton("- ",150,140)
+multiplicar = Controls.AddButton("*",150,180)
+dividir = Controls.AddButton("/",150,220)
+igual = Controls.AddButton("=",120,220)
+
+'Botón para borrar números
+limpiar = Controls.AddButton("C",60,260)
+
+'Evento del Boton
+Controls.ButtonClicked = boton
+
+'Variable auxiliar para saber cual operador usamos 
+
+operadorSuma = 0
+operadorResta = 0
+operadorMultiplica = 0
+operadorDivide = 0
+
+'Condición del Boton
+
+Sub boton
+  ultimo_boton = Controls.LastClickedButton
+  If ultimo_boton = uno Then
+    boton1()
+  ElseIf ultimo_boton = dos then  
+    boton2()
+  EndIf
+EndSub
+
+'Subrutinas del boton numérico
+
+Sub boton1
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero ="1"
+  Controls.SetTextBoxText(caja,text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton2
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero ="2"
+  Controls.SetTextBoxText(caja,text.Append(contenido_caja,numero))
+EndSub
+
+
+
+
+
+
+
+
+
+
+
